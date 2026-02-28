@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - HTML/CSS PAL Module</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+        }
+        
+        .dashboard {
+            max-width: 1440px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+        
+        /* Top Header */
+        .top-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 40px;
+        }
+        
+        .top-header h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+        
+        .top-header p {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+        
+        /* Navigation Tabs */
+        .nav-container {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            padding: 0 40px;
+        }
+        
+        .nav-tab {
+            padding: 18px 28px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            color: #7f8c8d;
+            font-weight: 600;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+            position: relative;
+        }
+        
+        .nav-tab:hover {
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+        
+        .nav-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .nav-badge {
+            background: #e74c3c;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+        
+        /* Content Container */
+        .content-container {
+            padding: 40px;
+            background: #f0f2f5;
+            min-height: calc(100vh - 140px);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            border-left: 4px solid #667eea;
+        }
+        
+        .stat-card.warning {
+            border-left-color: #f39c12;
+        }
+        
+        .stat-card.success {
+            border-left-color: #27ae60;
+        }
+        
+        .stat-card.info {
+            border-left-color: #3498db;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.95em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-detail {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #34495e;
+        }
+        
+        /* Section */
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .section-title {
+            font-size: 1.5em;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Student Cards */
+        .student-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .student-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 20px;
+            align-items: center;
+            transition: all 0.2s;
+            cursor: pointer;
+            background: white;
+        }
+        
+        .student-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        
+        .student-card.struggling {
+            border-left: 4px solid #e74c3c;
+            background: #fff5f5;
+        }
+        
+        .student-card.excellent {
+            border-left: 4px solid #27ae60;
+            background: #f0fff4;
+        }
+        
+        .student-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .student-info h3 {
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .student-meta {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        
+        .badge.path-a {
+            background: #ffe0e0;
+            color: #c62828;
+        }
+        
+        .badge.path-b {
+            background: #e0f2f7;
+            color: #01579b;
+        }
+        
+        .badge.path-c {
+            background: #f3e5f5;
+            color: #6a1b9a;
+        }
+        
+        .badge.status {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .badge.warning {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        
+        .badge.danger {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .student-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9em;
+        }
+        
+        .stat-item {
+            text-align: right;
+        }
+        
+        .stat-item-label {
+            color: #7f8c8d;
+            font-size: 0.85em;
+        }
+        
+        .stat-item-value {
+            color: #2c3e50;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .progress-bar {
+            background: #ecf0f1;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        /* Alert Box */
+        .alert-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .alert-box.danger {
+            background: #ffebee;
+            border-color: #e74c3c;
+        }
+        
+        .alert-box.info {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        
+        .alert-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        /* Question Card */
+        .question-card {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+        
+        .question-student {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .question-meta {
+            font-size: 0.85em;
+            color: #7f8c8d;
+        }
+        
+        .question-text {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 10px 0;
+            border-left: 3px solid #667eea;
+        }
+        
+        .question-context {
+            font-size: 0.85em;
+            color: #7f8c8d;
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        /* Action Button */
+        .action-button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        
+        .action-button.primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .action-button.primary:hover {
+            background: #5568d3;
+        }
+        
+        .action-button.secondary {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+        
+        .action-button.secondary:hover {
+            background: #bdc3c7;
+        }
+        
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            transition: all 0.2s;
+        }
+        
+        .gallery-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .gallery-preview {
+            background: #f5f5f5;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #95a5a6;
+            font-size: 3em;
+        }
+        
+        .gallery-info {
+            padding: 15px;
+        }
+        
+        .gallery-author {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .gallery-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85em;
+            color: #7f8c8d;
+            margin-top: 10px;
+        }
+        
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .filter-tab {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 2px solid #ecf0f1;
+            background: white;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s;
+        }
+        
+        .filter-tab.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        
+        .filter-tab:hover {
+            border-color: #667eea;
+        }
+        
+        .export-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.4);
+            transition: all 0.2s;
+            z-index: 1000;
+        }
+        
+        .export-button:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(39, 174, 96, 0.5);
+        }
+        
+        @media print {
+            .export-button, .nav-container {
+                display: none;
+            }
+            .content-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Top Header -->
+        <div class="top-header">
+            <h1>HTML/CSS PAL Module</h1>
+            <p>Teacher Dashboard • Last updated: 2 minutes ago</p>
+        </div>
+        
+        <!-- Navigation Tabs -->
+        <div class="nav-container">
+            <div class="nav-tabs">
+                <div class="nav-tab active" onclick="switchTab('dashboard')">
+                    📊 Dashboard
+                </div>
+                <div class="nav-tab" onclick="switchTab('gallery')">
+                    🎨 Project Gallery
+                </div>
+                <div class="nav-tab" onclick="switchTab('inbox')">
+                    💬 Inbox
+                    <span class="nav-badge">7</span>
+                </div>
+                <div class="nav-tab" onclick="switchTab('students')">
+                    👥 Students
+                </div>
+                <div class="nav-tab" onclick="switchTab('analytics')">
+                    📈 Analytics
+                </div>
+            </div>
+        </div>
+        
+        <div class="content-container">
+            <!-- DASHBOARD TAB -->
+            <div class="tab-content active" id="dashboard">
+                <!-- Summary Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card success">
+                        <div class="stat-number">28</div>
+                        <div class="stat-label">Total Students</div>
+                        <div class="stat-detail">23 completed (82%)</div>
+                    </div>
+                    
+                    <div class="stat-card info">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">In Path B</div>
+                        <div class="stat-detail">5 in Path A • 11 in Path C</div>
+                    </div>
+                    
+                    <div class="stat-card warning">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Need Support</div>
+                        <div class="stat-detail">Stuck on quizzes (3+ attempts)</div>
+                    </div>
+                    
+                    <div class="stat-card success">
+                        <div class="stat-number">86%</div>
+                        <div class="stat-label">Avg. Score</div>
+                        <div class="stat-detail">Range: 67% - 100%</div>
+                    </div>
+                </div>
+                
+                <!-- At-Risk Alerts -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            🚨 Students Needing Intervention
+                        </div>
+                    </div>
+                    
+                    <div class="alert-box danger">
+                        <div class="alert-title">⚠️ High Priority (3 students)</div>
+                        Students stuck on same section with 3+ failed quiz attempts
+                    </div>
+                    
+                    <div class="student-list">
+                        <div class="student-card struggling">
+                            <div class="student-avatar">JC</div>
+                            <div class="student-info">
+                                <h3>Jordan Chen</h3>
+                                <div class="student-meta">
+                                    <span class="badge path-b">Path B: Main Content</span>
+                                    <span class="badge danger">Stuck: Section B2</span>
+                                    <span class="badge">4 quiz attempts</span>
+                                </div>
+                                <div style="margin-top: 10px; color: #7f8c8d; font-size: 0.9em;">
+                                    📍 Stuck on: <strong>HTML Tags Quiz B2</strong> • ⏱️ 23 minutes on this section
+                                </div>
+                                <div style="margin-top: 8px; color: #e74c3c; font-size: 0.9em;">
+                                    💬 <strong>Asked question 8 min ago:</strong> "I don't understand when to use &lt;div&gt; vs &lt;p&gt;"
+                                </div>
+                            </div>
+                            <div class="student-stats">
+                                <button class="action-button primary">Respond to Question</button>
+                                <button class="action-button secondary">Schedule 1-on-1</button>
+                            </div>
+                        </div>
+                        
+                        <div class="student-card struggling">
+                            <div class="student-avatar">MP</div>
+                            <div class="student-info">
+                                <h3>Maya Patel</h3>
+                                <div class="student-meta">
+                                    <span class="badge path-a">Path A: Foundational</span>
+                                    <span class="badge danger">Stuck: Section A2</span>
+                                    <span class="badge">5 quiz attempts</span>
+                                </div>
+                                <div style="margin-top: 10px; color: #7f8c8d; font-size: 0.9em;">
+                                    📍 Stuck on: <strong>HTML Syntax Quiz A2</strong> • ⏱️ 31 minutes on this section
+                                </div>
+                                <div style="margin-top: 8px; color: #e74c3c; font-size: 0.9em;">
+                                    💬 <strong>Asked 2 questions:</strong> Tag syntax confusion, closing tags
+                                </div>
+                            </div>
+                            <div class="student-stats">
+                                <button class="action-button primary">Review Together</button>
+                                <button class="action-button secondary">Assign Tutor</button>
+                            </div>
+                        </div>
+                        
+                        <div class="student-card struggling">
+                            <div class="student-avatar">DL</div>
+                            <div class="student-info">
+                                <h3>David Lee</h3>
+                                <div class="student-meta">
+                                    <span class="badge path-b">Path B: Main Content</span>
+                                    <span class="badge danger">Stuck: Section B3</span>
+                                    <span class="badge">3 quiz attempts</span>
+                                </div>
+                                <div style="margin-top: 10px; color: #7f8c8d; font-size: 0.9em;">
+                                    📍 Stuck on: <strong>CSS Styling Quiz B3</strong> • ⏱️ 18 minutes on this section
+                                </div>
+                                <div style="margin-top: 8px; color: #e74c3c; font-size: 0.9em;">
+                                    💬 <strong>Asked question 15 min ago:</strong> "Why doesn't my color: red work?"
+                                </div>
+                            </div>
+                            <div class="student-stats">
+                                <button class="action-button primary">Send Hint</button>
+                                <button class="action-button secondary">View Attempts</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Path Distribution -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            📈 Learning Path Distribution
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                        <div style="background: #ffe0e0; padding: 20px; border-radius: 8px; border-left: 4px solid #e74c3c;">
+                            <div style="font-size: 2em; font-weight: bold; color: #c62828;">5 students</div>
+                            <div style="color: #c62828; font-weight: 600; margin-top: 5px;">Path A: Foundational</div>
+                            <div style="font-size: 0.85em; color: #7f8c8d; margin-top: 5px;">Missing prerequisites</div>
+                            <div style="margin-top: 10px; font-size: 0.9em;">
+                                • Avg diagnostic: 1.8/8 points<br>
+                                • Avg time: 42 min/section
+                            </div>
+                        </div>
+                        
+                        <div style="background: #e0f2f7; padding: 20px; border-radius: 8px; border-left: 4px solid #2196f3;">
+                            <div style="font-size: 2em; font-weight: bold; color: #01579b;">12 students</div>
+                            <div style="color: #01579b; font-weight: 600; margin-top: 5px;">Path B: Main Content</div>
+                            <div style="font-size: 0.85em; color: #7f8c8d; margin-top: 5px;">Ready to learn</div>
+                            <div style="margin-top: 10px; font-size: 0.9em;">
+                                • Avg diagnostic: 5.2/8 points<br>
+                                • Avg time: 28 min/section
+                            </div>
+                        </div>
+                        
+                        <div style="background: #f3e5f5; padding: 20px; border-radius: 8px; border-left: 4px solid #9c27b0;">
+                            <div style="font-size: 2em; font-weight: bold; color: #6a1b9a;">11 students</div>
+                            <div style="color: #6a1b9a; font-weight: 600; margin-top: 5px;">Path C: Advanced</div>
+                            <div style="font-size: 0.85em; color: #7f8c8d; margin-top: 5px;">Already mastered basics</div>
+                            <div style="margin-top: 10px; font-size: 0.9em;">
+                                • Avg diagnostic: 7.6/8 points<br>
+                                • Avg time: 19 min/section
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Common Struggles -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            💡 Common Confusion Points
+                        </div>
+                    </div>
+                    
+                    <div class="alert-box info">
+                        <div class="alert-title">ℹ️ Section B2: HTML Tags Quiz</div>
+                        8 students struggled with question about &lt;div&gt; vs &lt;p&gt; (most missed question)<br>
+                        <strong>Suggested action:</strong> Add clarifying video or visual comparison
+                    </div>
+                    
+                    <div class="alert-box info">
+                        <div class="alert-title">ℹ️ Section B3: CSS Styling Quiz</div>
+                        6 students confused about semicolon placement in style attributes<br>
+                        <strong>Suggested action:</strong> Add syntax checker or interactive example
+                    </div>
+                    
+                    <div class="alert-box info">
+                        <div class="alert-title">ℹ️ Section C2: Box Model Quiz</div>
+                        4 students mixed up padding vs margin concepts<br>
+                        <strong>Suggested action:</strong> Consider adding interactive box model visualizer
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROJECT GALLERY TAB -->
+            <div class="tab-content" id="gallery">
+                <div class="stats-grid">
+                    <div class="stat-card success">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">Submissions</div>
+                        <div class="stat-detail">82% of class</div>
+                    </div>
+                    
+                    <div class="stat-card warning">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Not Submitted</div>
+                        <div class="stat-detail">Need reminder</div>
+                    </div>
+                    
+                    <div class="stat-card info">
+                        <div class="stat-number">127</div>
+                        <div class="stat-label">Peer Comments</div>
+                        <div class="stat-detail">Avg: 5.5 per student</div>
+                    </div>
+                    
+                    <div class="stat-card warning">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Incomplete</div>
+                        <div class="stat-detail">Submitted but no comments</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            🎨 Student Gallery
+                        </div>
+                        <div class="filter-tabs">
+                            <div class="filter-tab active">All Projects</div>
+                            <div class="filter-tab">Path A</div>
+                            <div class="filter-tab">Path B</div>
+                            <div class="filter-tab">Path C</div>
+                            <div class="filter-tab">Top Rated</div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-box">
+                        <div class="alert-title">⚠️ Gallery Participation Reminder</div>
+                        5 students have submitted their CodePen but haven't commented on peers yet (requirement: 2 comments minimum)
+                    </div>
+                    
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <div class="gallery-preview">🌐</div>
+                            <div class="gallery-info">
+                                <div class="gallery-author">Alex Kim</div>
+                                <div style="font-size: 0.85em; color: #7f8c8d; margin: 5px 0;">
+                                    <span class="badge path-c">Path C</span>
+                                </div>
+                                <div style="font-size: 0.85em; color: #7f8c8d;">Portfolio with animations</div>
+                                <div class="gallery-stats">
+                                    <span>⭐ 12/12 (+2)</span>
+                                    <span>💬 8 comments</span>
+                                </div>
+                                <div style="margin-top: 10px; display: flex; gap: 8px;">
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">View CodePen</button>
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">Comments</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <div class="gallery-preview">🎨</div>
+                            <div class="gallery-info">
+                                <div class="gallery-author">Emma Wilson</div>
+                                <div style="font-size: 0.85em; color: #7f8c8d; margin: 5px 0;">
+                                    <span class="badge path-b">Path B</span>
+                                </div>
+                                <div style="font-size: 0.85em; color: #7f8c8d;">Colorful gradient design</div>
+                                <div class="gallery-stats">
+                                    <span>⭐ 10/12</span>
+                                    <span>💬 6 comments</span>
+                                </div>
+                                <div style="margin-top: 10px; display: flex; gap: 8px;">
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">View CodePen</button>
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">Comments</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <div class="gallery-preview">✨</div>
+                            <div class="gallery-info">
+                                <div class="gallery-author">Marcus Brown</div>
+                                <div style="font-size: 0.85em; color: #7f8c8d; margin: 5px 0;">
+                                    <span class="badge path-c">Path C</span>
+                                </div>
+                                <div style="font-size: 0.85em; color: #7f8c8d;">Professional dark theme</div>
+                                <div class="gallery-stats">
+                                    <span>⭐ 12/12 (+2)</span>
+                                    <span>💬 11 comments</span>
+                                </div>
+                                <div style="margin-top: 10px; display: flex; gap: 8px;">
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">View CodePen</button>
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">Comments</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <div class="gallery-preview">🏆</div>
+                            <div class="gallery-info">
+                                <div class="gallery-author">Zara Ahmed</div>
+                                <div style="font-size: 0.85em; color: #7f8c8d; margin: 5px 0;">
+                                    <span class="badge path-b">Path B</span>
+                                </div>
+                                <div style="font-size: 0.85em; color: #7f8c8d;">Clean minimal design</div>
+                                <div class="gallery-stats">
+                                    <span>⭐ 11/12</span>
+                                    <span>💬 7 comments</span>
+                                </div>
+                                <div style="margin-top: 10px; display: flex; gap: 8px;">
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">View CodePen</button>
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">Comments</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <div class="gallery-preview">🚀</div>
+                            <div class="gallery-info">
+                                <div class="gallery-author">Liam O'Connor</div>
+                                <div style="font-size: 0.85em; color: #7f8c8d; margin: 5px 0;">
+                                    <span class="badge path-a">Path A</span>
+                                </div>
+                                <div style="font-size: 0.85em; color: #7f8c8d;">First website - great start!</div>
+                                <div class="gallery-stats">
+                                    <span>⭐ 9/12</span>
+                                    <span>💬 5 comments</span>
+                                </div>
+                                <div style="margin-top: 10px; display: flex; gap: 8px;">
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">View CodePen</button>
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">Comments</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <div class="gallery-preview">🎯</div>
+                            <div class="gallery-info">
+                                <div class="gallery-author">Sofia Rodriguez</div>
+                                <div style="font-size: 0.85em; color: #7f8c8d; margin: 5px 0;">
+                                    <span class="badge path-c">Path C</span>
+                                </div>
+                                <div style="font-size: 0.85em; color: #7f8c8d;">5 sections + custom font</div>
+                                <div class="gallery-stats">
+                                    <span>⭐ 12/12 (+2)</span>
+                                    <span>💬 9 comments</span>
+                                </div>
+                                <div style="margin-top: 10px; display: flex; gap: 8px;">
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">View CodePen</button>
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">Comments</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <div class="gallery-preview">💫</div>
+                            <div class="gallery-info">
+                                <div class="gallery-author">Priya Singh</div>
+                                <div style="font-size: 0.85em; color: #7f8c8d; margin: 5px 0;">
+                                    <span class="badge path-b">Path B</span>
+                                </div>
+                                <div style="font-size: 0.85em; color: #7f8c8d;">Nature-themed portfolio</div>
+                                <div class="gallery-stats">
+                                    <span>⭐ 11/12</span>
+                                    <span>💬 6 comments</span>
+                                </div>
+                                <div style="margin-top: 10px; display: flex; gap: 8px;">
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">View CodePen</button>
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">Comments</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <div class="gallery-preview">🎪</div>
+                            <div class="gallery-info">
+                                <div class="gallery-author">Tyler Johnson</div>
+                                <div style="font-size: 0.85em; color: #7f8c8d; margin: 5px 0;">
+                                    <span class="badge path-b">Path B</span>
+                                </div>
+                                <div style="font-size: 0.85em; color: #7f8c8d;">Gaming-inspired design</div>
+                                <div class="gallery-stats">
+                                    <span>⭐ 10/12</span>
+                                    <span>💬 4 comments</span>
+                                </div>
+                                <div style="margin-top: 10px; display: flex; gap: 8px;">
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">View CodePen</button>
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">Comments</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="gallery-item">
+                            <div class="gallery-preview">🌟</div>
+                            <div class="gallery-info">
+                                <div class="gallery-author">Nina Martinez</div>
+                                <div style="font-size: 0.85em; color: #7f8c8d; margin: 5px 0;">
+                                    <span class="badge path-c">Path C</span>
+                                </div>
+                                <div style="font-size: 0.85em; color: #7f8c8d;">Responsive grid layout</div>
+                                <div class="gallery-stats">
+                                    <span>⭐ 12/12 (+1)</span>
+                                    <span>💬 10 comments</span>
+                                </div>
+                                <div style="margin-top: 10px; display: flex; gap: 8px;">
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">View CodePen</button>
+                                    <button class="action-button secondary" style="flex: 1; font-size: 0.85em;">Comments</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- INBOX TAB -->
+            <div class="tab-content" id="inbox">
+                <div class="stats-grid">
+                    <div class="stat-card warning">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">Unanswered</div>
+                        <div class="stat-detail">Need response</div>
+                    </div>
+                    
+                    <div class="stat-card info">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Urgent</div>
+                        <div class="stat-detail">3+ quiz attempts</div>
+                    </div>
+                    
+                    <div class="stat-card success">
+                        <div class="stat-number">15</div>
+                        <div class="stat-label">Answered Today</div>
+                        <div class="stat-detail">Avg response: 12 min</div>
+                    </div>
+                    
+                    <div class="stat-card info">
+                        <div class="stat-number">34</div>
+                        <div class="stat-label">Total This Week</div>
+                        <div class="stat-detail">↑ 20% from last week</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            💬 Student Questions
+                        </div>
+                        <div class="filter-tabs">
+                            <div class="filter-tab active">Unanswered (7)</div>
+                            <div class="filter-tab">Urgent (3)</div>
+                            <div class="filter-tab">Answered</div>
+                            <div class="filter-tab">All</div>
+                        </div>
+                    </div>
+                    
+                    <div class="question-card" style="border-left: 3px solid #e74c3c;">
+                        <div class="question-header">
+                            <div>
+                                <div class="question-student">Jordan Chen</div>
+                                <div class="question-meta">8 minutes ago • <span class="badge danger">Urgent</span></div>
+                            </div>
+                        </div>
+                        <div class="question-text">
+                            "I don't understand when to use &lt;div&gt; vs &lt;p&gt;. Can you explain the difference?"
+                        </div>
+                        <div class="question-context">
+                            <span>📍 Section B2: Common HTML Tags</span>
+                            <span>📝 Quiz attempt #4</span>
+                            <span>⏱️ 23 min on section</span>
+                        </div>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <button class="action-button primary">Respond</button>
+                            <button class="action-button secondary">Send Quick Hint</button>
+                            <button class="action-button secondary">Schedule Office Hours</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-card" style="border-left: 3px solid #e74c3c;">
+                        <div class="question-header">
+                            <div>
+                                <div class="question-student">Maya Patel</div>
+                                <div class="question-meta">12 minutes ago • <span class="badge danger">Urgent</span></div>
+                            </div>
+                        </div>
+                        <div class="question-text">
+                            "I keep getting errors with closing tags. Do all tags need closing tags? I'm confused about &lt;img&gt;"
+                        </div>
+                        <div class="question-context">
+                            <span>📍 Section A2: HTML Syntax</span>
+                            <span>📝 Quiz attempt #5</span>
+                            <span>⏱️ 31 min on section</span>
+                        </div>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <button class="action-button primary">Respond</button>
+                            <button class="action-button secondary">Send Self-Closing Tags Guide</button>
+                            <button class="action-button secondary">Assign Peer Tutor</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-card" style="border-left: 3px solid #e74c3c;">
+                        <div class="question-header">
+                            <div>
+                                <div class="question-student">David Lee</div>
+                                <div class="question-meta">15 minutes ago • <span class="badge danger">Urgent</span></div>
+                            </div>
+                        </div>
+                        <div class="question-text">
+                            "Why doesn't my color: red work in this code? &lt;p color='red'&gt;Text&lt;/p&gt;"
+                        </div>
+                        <div class="question-context">
+                            <span>📍 Section B3: Inline CSS</span>
+                            <span>📝 Quiz attempt #3</span>
+                            <span>⏱️ 18 min on section</span>
+                        </div>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <button class="action-button primary">Respond</button>
+                            <button class="action-button secondary">Send Hint: style=""</button>
+                            <button class="action-button secondary">View Their Code</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div>
+                                <div class="question-student">Sofia Rodriguez</div>
+                                <div class="question-meta">22 minutes ago</div>
+                            </div>
+                        </div>
+                        <div class="question-text">
+                            "For the coding assignment, can I add extra sections beyond the required 4? I want to add a Projects section."
+                        </div>
+                        <div class="question-context">
+                            <span>📍 Coding Assignment C</span>
+                            <span>📝 In progress (85%)</span>
+                            <span>⏱️ 52 min on assignment</span>
+                        </div>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <button class="action-button primary">Respond</button>
+                            <button class="action-button secondary">Quick Reply: "Yes! Go for it!"</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div>
+                                <div class="question-student">Rachel Kim</div>
+                                <div class="question-meta">35 minutes ago</div>
+                            </div>
+                        </div>
+                        <div class="question-text">
+                            "How do I make my website look good on mobile phones? The assignment looks weird when I resize my browser."
+                        </div>
+                        <div class="question-context">
+                            <span>📍 Coding Assignment B</span>
+                            <span>📝 Completed (10/12)</span>
+                            <span>⏱️ Going above and beyond!</span>
+                        </div>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <button class="action-button primary">Respond</button>
+                            <button class="action-button secondary">Send Responsive Design Resource</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div>
+                                <div class="question-student">Carlos Mendez</div>
+                                <div class="question-meta">48 minutes ago</div>
+                            </div>
+                        </div>
+                        <div class="question-text">
+                            "What's the difference between padding and margin? They seem to do the same thing?"
+                        </div>
+                        <div class="question-context">
+                            <span>📍 Section C2: Box Model</span>
+                            <span>📝 Quiz attempt #2</span>
+                            <span>⏱️ 14 min on section</span>
+                        </div>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <button class="action-button primary">Respond</button>
+                            <button class="action-button secondary">Send Box Model Visualizer</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-card">
+                        <div class="question-header">
+                            <div>
+                                <div class="question-student">Aisha Johnson</div>
+                                <div class="question-meta">1 hour ago</div>
+                            </div>
+                        </div>
+                        <div class="question-text">
+                            "Can I use Google Fonts in my portfolio? If yes, how do I add them?"
+                        </div>
+                        <div class="question-context">
+                            <span>📍 Coding Assignment C</span>
+                            <span>📝 In progress (70%)</span>
+                            <span>⏱️ 45 min on assignment</span>
+                        </div>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <button class="action-button primary">Respond</button>
+                            <button class="action-button secondary">Send Google Fonts Tutorial</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- STUDENTS TAB -->
+            <div class="tab-content" id="students">
+                <div class="stats-grid">
+                    <div class="stat-card success">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">Completed</div>
+                        <div class="stat-detail">82% completion rate</div>
+                    </div>
+                    
+                    <div class="stat-card warning">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">In Progress</div>
+                        <div class="stat-detail">Currently working</div>
+                    </div>
+                    
+                    <div class="stat-card info">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Not Started</div>
+                        <div class="stat-detail">Need reminder</div>
+                    </div>
+                    
+                    <div class="stat-card success">
+                        <div class="stat-number">86%</div>
+                        <div class="stat-label">Class Average</div>
+                        <div class="stat-detail">Range: 67% - 100%</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            👥 All Students (28)
+                        </div>
+                        <div class="filter-tabs">
+                            <div class="filter-tab active">All Paths</div>
+                            <div class="filter-tab">Path A (5)</div>
+                            <div class="filter-tab">Path B (12)</div>
+                            <div class="filter-tab">Path C (11)</div>
+                            <div class="filter-tab">Struggling (5)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="student-list">
+                        <div class="student-card excellent">
+                            <div class="student-avatar">AK</div>
+                            <div class="student-info">
+                                <h3>Alex Kim</h3>
+                                <div class="student-meta">
+                                    <span class="badge path-c">Path C: Advanced</span>
+                                    <span class="badge status">✓ Completed</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div class="student-stats">
+                                <div class="stat-item">
+                                    <div class="stat-item-value">100%</div>
+                                    <div class="stat-item-label">Score</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">48 min</div>
+                                    <div class="stat-item-label">Time</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">12/12</div>
+                                    <div class="stat-item-label">Assignment</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="student-card excellent">
+                            <div class="student-avatar">EW</div>
+                            <div class="student-info">
+                                <h3>Emma Wilson</h3>
+                                <div class="student-meta">
+                                    <span class="badge path-b">Path B: Main Content</span>
+                                    <span class="badge status">✓ Completed</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div class="student-stats">
+                                <div class="stat-item">
+                                    <div class="stat-item-value">92%</div>
+                                    <div class="stat-item-label">Score</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">67 min</div>
+                                    <div class="stat-item-label">Time</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">10/12</div>
+                                    <div class="stat-item-label">Assignment</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="student-card struggling">
+                            <div class="student-avatar">JC</div>
+                            <div class="student-info">
+                                <h3>Jordan Chen</h3>
+                                <div class="student-meta">
+                                    <span class="badge path-b">Path B: Main Content</span>
+                                    <span class="badge danger">Stuck: Section B2</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <div class="student-stats">
+                                <div class="stat-item">
+                                    <div class="stat-item-value">60%</div>
+                                    <div class="stat-item-label">Progress</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">87 min</div>
+                                    <div class="stat-item-label">Time</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">4 tries</div>
+                                    <div class="stat-item-label">Quiz B2</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="student-card excellent">
+                            <div class="student-avatar">MB</div>
+                            <div class="student-info">
+                                <h3>Marcus Brown</h3>
+                                <div class="student-meta">
+                                    <span class="badge path-c">Path C: Advanced</span>
+                                    <span class="badge status">✓ Completed</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div class="student-stats">
+                                <div class="stat-item">
+                                    <div class="stat-item-value">100%</div>
+                                    <div class="stat-item-label">Score</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">41 min</div>
+                                    <div class="stat-item-label">Time</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">12/12</div>
+                                    <div class="stat-item-label">Assignment</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="student-card struggling">
+                            <div class="student-avatar">MP</div>
+                            <div class="student-info">
+                                <h3>Maya Patel</h3>
+                                <div class="student-meta">
+                                    <span class="badge path-a">Path A: Foundational</span>
+                                    <span class="badge danger">Stuck: Section A2</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <div class="student-stats">
+                                <div class="stat-item">
+                                    <div class="stat-item-value">45%</div>
+                                    <div class="stat-item-label">Progress</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">112 min</div>
+                                    <div class="stat-item-label">Time</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">5 tries</div>
+                                    <div class="stat-item-label">Quiz A2</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="student-card">
+                            <div class="student-avatar">SR</div>
+                            <div class="student-info">
+                                <h3>Sofia Rodriguez</h3>
+                                <div class="student-meta">
+                                    <span class="badge path-c">Path C: Advanced</span>
+                                    <span class="badge warning">In Progress</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="student-stats">
+                                <div class="stat-item">
+                                    <div class="stat-item-value">85%</div>
+                                    <div class="stat-item-label">Progress</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">52 min</div>
+                                    <div class="stat-item-label">Time</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">C2</div>
+                                    <div class="stat-item-label">Current</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="student-card excellent">
+                            <div class="student-avatar">LO</div>
+                            <div class="student-info">
+                                <h3>Liam O'Connor</h3>
+                                <div class="student-meta">
+                                    <span class="badge path-a">Path A: Foundational</span>
+                                    <span class="badge status">✓ Completed</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div class="student-stats">
+                                <div class="stat-item">
+                                    <div class="stat-item-value">88%</div>
+                                    <div class="stat-item-label">Score</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">94 min</div>
+                                    <div class="stat-item-label">Time</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">9/12</div>
+                                    <div class="stat-item-label">Assignment</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="student-card excellent">
+                            <div class="student-avatar">ZA</div>
+                            <div class="student-info">
+                                <h3>Zara Ahmed</h3>
+                                <div class="student-meta">
+                                    <span class="badge path-b">Path B: Main Content</span>
+                                    <span class="badge status">✓ Completed</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div class="student-stats">
+                                <div class="stat-item">
+                                    <div class="stat-item-value">94%</div>
+                                    <div class="stat-item-label">Score</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">61 min</div>
+                                    <div class="stat-item-label">Time</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-item-value">11/12</div>
+                                    <div class="stat-item-label">Assignment</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ANALYTICS TAB -->
+            <div class="tab-content" id="analytics">
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            📊 Module Performance Analytics
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                        <div style="background: white; padding: 25px; border-radius: 10px; border: 1px solid #e0e0e0;">
+                            <h3 style="margin-bottom: 15px; color: #2c3e50;">⏱️ Average Time by Path</h3>
+                            <div style="margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span style="color: #c62828; font-weight: 600;">Path A: Foundational</span>
+                                    <span style="font-weight: bold;">94 min</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%; background: #e74c3c;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 15px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span style="color: #01579b; font-weight: 600;">Path B: Main Content</span>
+                                    <span style="font-weight: bold;">64 min</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 68%; background: #2196f3;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span style="color: #6a1b9a; font-weight: 600;">Path C: Advanced</span>
+                                    <span style="font-weight: bold;">46 min</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 49%; background: #9c27b0;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ecf0f1; font-size: 0.9em; color: #7f8c8d;">
+                                💡 Path A students take 2x longer than Path C, confirming effective differentiation
+                            </div>
+                        </div>
+                        
+                        <div style="background: white; padding: 25px; border-radius: 10px; border: 1px solid #e0e0e0;">
+                            <h3 style="margin-bottom: 15px; color: #2c3e50;">📈 Quiz Performance by Section</h3>
+                            <div style="margin-bottom: 12px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Section A1: HTML Basics</span>
+                                    <span style="font-weight: bold; color: #27ae60;">94%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 94%; background: #27ae60;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 12px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Section B2: HTML Tags</span>
+                                    <span style="font-weight: bold; color: #f39c12;">76%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 76%; background: #f39c12;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-bottom: 12px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Section B3: CSS Styling</span>
+                                    <span style="font-weight: bold; color: #f39c12;">78%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 78%; background: #f39c12;"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                                    <span>Section C2: Box Model</span>
+                                    <span style="font-weight: bold; color: #27ae60;">88%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 88%; background: #27ae60;"></div>
+                                </div>
+                            </div>
+                            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ecf0f1; font-size: 0.9em; color: #7f8c8d;">
+                                ⚠️ Section B2 & B3 need content revision (below 80%)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            🎯 Most Missed Quiz Questions
+                        </div>
+                    </div>
+                    
+                    <div class="alert-box info" style="margin-bottom: 15px;">
+                        <div class="alert-title">Section B2, Question 2: &lt;div&gt; vs &lt;p&gt; Usage</div>
+                        <strong>8 students missed (29%)</strong> • This is the most challenging question<br>
+                        <div style="margin-top: 8px;">
+                            <strong>Question:</strong> "&lt;div&gt; is used to: A) Create a division/container B) Make text bold C) Create a link D) Add an image"<br>
+                            <strong>Common wrong answer:</strong> Students selecting B or C
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <button class="action-button primary" style="margin-right: 10px;">Add Clarifying Content</button>
+                            <button class="action-button secondary">View All Attempts</button>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-box info" style="margin-bottom: 15px;">
+                        <div class="alert-title">Section B3, Question 3: Multiple CSS Properties</div>
+                        <strong>6 students missed (21%)</strong><br>
+                        <div style="margin-top: 8px;">
+                            <strong>Question:</strong> "Which applies multiple styles correctly?"<br>
+                            <strong>Common error:</strong> Forgetting semicolons between properties
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <button class="action-button primary" style="margin-right: 10px;">Add Syntax Checker</button>
+                            <button class="action-button secondary">View All Attempts</button>
+                        </div>
+                    </div>
+                    
+                    <div class="alert-box info">
+                        <div class="alert-title">Section C2, Question 1: Padding vs Margin</div>
+                        <strong>4 students missed (15% of Path C)</strong><br>
+                        <div style="margin-top: 8px;">
+                            <strong>Question:</strong> "Padding creates space: A) Outside B) Inside C) Around entire page D) Only at top"<br>
+                            <strong>Common error:</strong> Confusing padding with margin
+                        </div>
+                        <div style="margin-top: 12px;">
+                            <button class="action-button primary" style="margin-right: 10px;">Add Box Model Visualizer</button>
+                            <button class="action-button secondary">View All Attempts</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            📤 Export Analytics
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                        <button class="action-button secondary" style="padding: 15px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            <span>📊</span> Export Grades CSV
+                        </button>
+                        <button class="action-button secondary" style="padding: 15px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            <span>📈</span> Path Analytics Report
+                        </button>
+                        <button class="action-button secondary" style="padding: 15px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            <span>💬</span> Question Log PDF
+                        </button>
+                        <button class="action-button secondary" style="padding: 15px; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                            <span>🎨</span> Gallery Report
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            🔍 Diagnostic Score Distribution
+                        </div>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                            <div style="text-align: center; flex: 1;">
+                                <div style="font-size: 2em; font-weight: bold; color: #c62828;">0-3</div>
+                                <div style="color: #7f8c8d; font-size: 0.9em; margin: 5px 0;">points</div>
+                                <div style="font-size: 1.5em; font-weight: bold; color: #2c3e50;">5</div>
+                                <div style="color: #7f8c8d; font-size: 0.85em;">students</div>
+                                <div style="margin-top: 8px;">
+                                    <span class="badge path-a">Path A</span>
+                                </div>
+                            </div>
+                            
+                            <div style="text-align: center; flex: 1; background: white; border-radius: 8px; padding: 15px;">
+                                <div style="font-size: 2em; font-weight: bold; color: #01579b;">4-6</div>
+                                <div style="color: #7f8c8d; font-size: 0.9em; margin: 5px 0;">points</div>
+                                <div style="font-size: 1.5em; font-weight: bold; color: #2c3e50;">12</div>
+                                <div style="color: #7f8c8d; font-size: 0.85em;">students</div>
+                                <div style="margin-top: 8px;">
+                                    <span class="badge path-b">Path B</span>
+                                </div>
+                            </div>
+                            
+                            <div style="text-align: center; flex: 1;">
+                                <div style="font-size: 2em; font-weight: bold; color: #6a1b9a;">7-8</div>
+                                <div style="color: #7f8c8d; font-size: 0.9em; margin: 5px 0;">points</div>
+                                <div style="font-size: 1.5em; font-weight: bold; color: #2c3e50;">11</div>
+                                <div style="color: #7f8c8d; font-size: 0.85em;">students</div>
+                                <div style="margin-top: 8px;">
+                                    <span class="badge path-c">Path C</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 6px; margin-top: 15px;">
+                            <strong>Diagnostic Validity:</strong> Strong correlation between diagnostic scores and final grades (r = 0.82)<br>
+                            <strong>Path Assignment Accuracy:</strong> 96% of students stayed in their assigned path (only 1 student requested path change)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <button class="export-button" onclick="window.print()">🖨️ Print Current View</button>
+    
+    <script>
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked nav tab
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Filter tabs interactivity
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                this.parentElement.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
